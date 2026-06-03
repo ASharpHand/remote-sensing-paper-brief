@@ -36,11 +36,14 @@
 
 安装完成后，从开始菜单打开 `Codex`。
 
-### 2.2 Microsoft Store 无法连接时的命令行安装方式
+### 2.2 Microsoft Store 无法连接时的处理方式
 
 有些电脑上点击下载后会跳转或打开 Microsoft Store，但 Microsoft Store 可能连接失败、打不开、一直加载，或者受网络/系统策略影响不能正常安装。
 
-这种情况下，可以用 PowerShell 走命令行安装。打开 PowerShell，运行：
+这种情况下，通常可以尝试两种办法：
+
+1. 如果当前开着 🪜，先关闭 🪜，再回到 Microsoft Store 重新安装。
+2. 如果 Microsoft Store 仍然不可用，可以用 PowerShell 走命令行安装。打开 PowerShell，运行：
 
 ```bash
 winget install Codex -s msstore
@@ -48,7 +51,13 @@ winget install Codex -s msstore
 
 这条命令仍然从 Microsoft Store 源安装 Codex App，但不需要你手动打开 Microsoft Store 图形界面。
 
-如果提示找不到 `winget`，先更新 Windows，或安装/更新 Windows Package Manager。
+如果安装失败，先按下面顺序排查：
+
+1. 运行 `winget --version`，确认本机可以使用 Windows Package Manager。
+2. 如果提示找不到 `winget`，先更新 Windows，或安装/更新 Windows Package Manager。
+3. 如果提示权限不足，关闭当前窗口，右键 PowerShell 选择“以管理员身份运行”后重试。
+4. 如果是公司、学校或其他受管理电脑，Microsoft Store 来源和本地安装策略可能被管理员限制。这种情况需要联系设备管理员，确认是否允许通过 Microsoft Store / `winget` 安装 Codex App。
+5. 如果仍然失败，复制完整错误信息，再对照上方官方 Windows 文档或让 Codex 帮你继续排查。
 
 安装完成后，从开始菜单打开 `Codex`。
 
@@ -208,9 +217,12 @@ skill 会在当前项目目录下生成短 slug 命名的笔记文件夹：
 
 ## 11. 常见问题
 
-### Microsoft Store 打不开或连接失败
+### Codex App 安装失败，或 Microsoft Store 打不开
 
-这是 Windows 上比较常见的安装阻碍。可以跳过 Microsoft Store 图形界面，直接在 PowerShell 中运行：
+如果 Microsoft Store 图形界面打不开、一直加载、连接失败，通常有两个办法：
+
+- 关闭 🪜，再回到 Microsoft Store 重新安装。
+- 跳过 Microsoft Store 图形界面，直接在 PowerShell 中运行：
 
 ```bash
 winget install Codex -s msstore
@@ -222,7 +234,15 @@ winget install Codex -s msstore
 winget upgrade Codex -s msstore
 ```
 
-如果 `winget` 不可用，通常需要更新 Windows 或安装 Windows Package Manager。
+如果 `winget` 不可用，通常需要更新 Windows，或安装/更新 Windows Package Manager。
+
+如果 `winget` 可用但安装仍失败，优先检查：
+
+- 是否在受管理的电脑上，管理员策略可能禁止 Microsoft Store 来源安装。
+- 是否需要用管理员权限重新打开 PowerShell。
+- 错误信息里是否明确提示连接环境、权限或策略限制。
+
+排查时保留完整错误信息最重要。后续向 Codex、IT 管理员或官方支持求助时，直接提供这段错误信息会更容易定位问题。
 
 ### Codex 没有自动调用这个 skill
 
